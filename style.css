@@ -31,8 +31,8 @@ body {
 .container {
   position: absolute;
   background-color: #596e73;
-  height: 720px;
-  width: 1280px;
+  height: 100vh;
+  width: 100vw;
 }
 
 .input_video {
