@@ -20,7 +20,44 @@ TRIANGULATION.push(
   157, 154, 155, 173, 155, 133, 246, 33, 7, 163, 161, 246, 153, 158, 159, 144, 160, 161, 145, 159, 160, 158, 153, 154, 384, 398, 382, 382, 398, 362, 263, 466, 249, 390, 249, 466, 380, 374, 386, 373, 390, 388, 374, 373, 387, 385, 384, 381, 173, 157, 155, 7, 163, 246, 145, 153, 159, 163, 144, 161, 144, 145, 160, 157, 158, 154, 381, 384, 382, 388, 390, 466, 385, 380, 386, 387, 373, 388, 386, 374, 387, 380, 385, 381
 );
 
+const LIPS_INDICES = new Set(FACEMESH_LIPS.flat());
+
+function filterLandmarks(results) {
+  const current = results.multiFaceLandmarks?.[0];
+  const previous = lastResults?.multiFaceLandmarks?.[0];
+  if (!current || !previous) return;
+
+  // x is normalized by width and y by height, so convert dy into width units.
+  const aspect = results.image.height / results.image.width;
+
+  // weight = WEIGHT_AT_REF ^ (distance / REF_DISTANCE)
+  const REF_DISTANCE = 0.01; // 1% of frame width
+  const WEIGHT_AT_REF = 0.5; // share of the previous position at that distance
+  const LIPS_FREEDOM = 1.6; // lips are 1.6x more free to move around
+
+  for (let i = 0; i < current.length; i++) {
+    const c = current[i];
+    const p = previous[i];
+    if (!p) continue;
+
+    const distance = Math.hypot(c.x - p.x, (c.y - p.y) * aspect);
+    const weight = Math.pow(
+      WEIGHT_AT_REF / (LIPS_INDICES.has(i) ? LIPS_FREEDOM : 1),
+      distance / REF_DISTANCE
+    );
+
+    current[i] = {
+      ...c,
+      x: (1 - weight) * c.x + weight * p.x,
+      y: (1 - weight) * c.y + weight * p.y,
+      z: (1 - weight) * c.z + weight * p.z
+    };
+  }
+}
+
 function onResults(results) {
+
+  filterLandmarks(results);
 
   lastResults = results;
 
