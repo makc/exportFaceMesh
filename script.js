@@ -46,12 +46,9 @@ function filterLandmarks(results) {
       distance / REF_DISTANCE
     );
 
-    current[i] = {
-      ...c,
-      x: (1 - weight) * c.x + weight * p.x,
-      y: (1 - weight) * c.y + weight * p.y,
-      z: (1 - weight) * c.z + weight * p.z
-    };
+    c.x *= 1 - weight; c.x += weight * p.x;
+    c.y *= 1 - weight; c.y += weight * p.y;
+    c.z *= 1 - weight; c.z += weight * p.z;
   }
 }
 
