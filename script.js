@@ -20,7 +20,7 @@ TRIANGULATION.push(
   157, 154, 155, 173, 155, 133, 246, 33, 7, 163, 161, 246, 153, 158, 159, 144, 160, 161, 145, 159, 160, 158, 153, 154, 384, 398, 382, 382, 398, 362, 263, 466, 249, 390, 249, 466, 380, 374, 386, 373, 390, 388, 374, 373, 387, 385, 384, 381, 173, 157, 155, 7, 163, 246, 145, 153, 159, 163, 144, 161, 144, 145, 160, 157, 158, 154, 381, 384, 382, 388, 390, 466, 385, 380, 386, 387, 373, 388, 386, 374, 387, 380, 385, 381
 );
 
-const LIPS_INDICES = new Set(FACEMESH_LIPS.flat());
+const LIPS_INDICES = new Set([0, 11, 12, 13, 14, 146, 15, 16, 17, 178, 179, 180, 181, 183, 184, 185, 191, 267, 268, 269, 270, 271, 272, 291, 292, 302, 303, 304, 306, 307, 308, 310, 311, 312, 314, 315, 316, 317, 318, 319, 320, 321, 324, 325, 37, 375, 38, 39, 40, 402, 403, 404, 405, 407, 408, 409, 41, 415, 42, 61, 62, 72, 73, 74, 76, 77, 78, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 95, 96]);
 
 function filterLandmarks(results) {
   const current = results.multiFaceLandmarks?.[0];
@@ -33,7 +33,7 @@ function filterLandmarks(results) {
   // weight = WEIGHT_AT_REF ^ (distance / REF_DISTANCE)
   const REF_DISTANCE = 0.01; // 1% of frame width
   const WEIGHT_AT_REF = 0.5; // share of the previous position at that distance
-  const LIPS_FREEDOM = 1.6; // lips are 1.6x more free to move around
+  const LIPS_FREEDOM = 1.4; // lips are 1.4x more free to move around
 
   for (let i = 0; i < current.length; i++) {
     const c = current[i];
